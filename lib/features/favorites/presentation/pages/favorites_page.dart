@@ -23,14 +23,14 @@ class FavoritesPage extends StatelessWidget {
       value: sl<FavoritesBloc>(),
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Избранное'),
+          title: const Text('Favorites'),
         ),
         body: BlocBuilder<FavoritesBloc, FavoritesState>(
           builder: (context, state) {
             // Loading state - показываем индикатор загрузки
             if (state is FavoritesLoading) {
               return const LoadingIndicator(
-                message: 'Загрузка избранного...',
+                message: 'Loading favorites...',
               );
             }
 
@@ -49,10 +49,10 @@ class FavoritesPage extends StatelessWidget {
               // Empty state - показываем сообщение о пустом избранном
               if (state.favorites.isEmpty) {
                 return const EmptyState(
-                  message: 'Избранное пусто',
+                  message: 'Favorites is empty',
                   icon: Icons.favorite_border,
                   subtitle:
-                      'Добавьте коктейли в избранное, чтобы они появились здесь',
+                      'Add cocktails to favorites and they will appear here',
                 );
               }
 
@@ -98,7 +98,7 @@ class FavoritesPage extends StatelessWidget {
 
             // Initial state - показываем подсказку
             return const Center(
-              child: Text('Загрузите избранное'),
+              child: Text('Load favorites'),
             );
           },
         ),

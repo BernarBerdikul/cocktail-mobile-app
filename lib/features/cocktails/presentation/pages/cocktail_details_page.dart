@@ -124,7 +124,7 @@ class _DetailsContent extends StatelessWidget {
                   ),
                   const SizedBox(height: 24),
                   const Text(
-                    'Инструкции',
+                    'Instructions',
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
@@ -134,7 +134,7 @@ class _DetailsContent extends StatelessWidget {
                   ),
                   const SizedBox(height: 24),
                   const Text(
-                    'Ингредиенты',
+                    'Ingredients',
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),

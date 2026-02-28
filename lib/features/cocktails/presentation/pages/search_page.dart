@@ -66,7 +66,7 @@ class _SearchPageContentState extends State<_SearchPageContent> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Поиск коктейлей'),
+        title: const Text('Search Cocktails'),
         elevation: 0,
       ),
       body: Column(
@@ -89,7 +89,7 @@ class _SearchPageContentState extends State<_SearchPageContent> {
               focusNode: _searchFocusNode,
               autofocus: true,
               decoration: InputDecoration(
-                hintText: 'Введите название коктейля...',
+                hintText: 'Enter cocktail name...',
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
@@ -123,7 +123,7 @@ class _SearchPageContentState extends State<_SearchPageContent> {
                 return switch (state) {
                   SearchInitial() => _buildInitialState(context),
                   SearchLoading() => const LoadingIndicator(
-                      message: 'Поиск коктейлей...',
+                      message: 'Searching cocktails...',
                     ),
                   SearchLoaded() => _buildSearchResults(context, state),
                   SearchEmpty() => _buildEmptyState(context),
@@ -141,8 +141,8 @@ class _SearchPageContentState extends State<_SearchPageContent> {
   Widget _buildInitialState(BuildContext context) {
     return const EmptyState(
       icon: Icons.search,
-      message: 'Начните поиск',
-      subtitle: 'Введите минимум 2 символа для поиска коктейлей',
+      message: 'Start searching',
+      subtitle: 'Enter at least 2 characters to search cocktails',
     );
   }
 
@@ -183,8 +183,8 @@ class _SearchPageContentState extends State<_SearchPageContent> {
   Widget _buildEmptyState(BuildContext context) {
     return const EmptyState(
       icon: Icons.search_off,
-      message: 'Коктейли не найдены',
-      subtitle: 'Попробуйте изменить поисковый запрос',
+      message: 'No cocktails found',
+      subtitle: 'Try a different search query',
     );
   }
 

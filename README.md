@@ -1,93 +1,53 @@
 # MixIt
 
-A Flutter mobile application for viewing cocktails using TheCocktailDB API. This is an educational project demonstrating Clean Architecture, BLoC pattern, and modern Flutter development best practices.
+A Flutter cocktail recipe app powered by [TheCocktailDB API](https://www.thecocktaildb.com/api.php). Built with Clean Architecture, BLoC pattern, and modern Flutter practices.
+
+## Screenshots
+
+| Home | Details | Favorites |
+|------|---------|-----------|
+| ![Home](screenshots/home.png) | ![Details](screenshots/details.png) | ![Favorites](screenshots/favorites.png) |
 
 ## Features
 
-- Browse popular cocktails
-- Search cocktails by name or ingredients
-- View detailed cocktail information with recipes
-- Save favorite cocktails
-- Offline mode with caching
-- Filter cocktails by category and type
+- Browse cocktails with pull-to-refresh
+- Search by name with debounce
+- Detailed recipes with ingredients and instructions
+- Save favorites locally
+- Filter by category and alcohol type
+- Offline mode with Hive caching
 
 ## Architecture
 
-This project follows **Clean Architecture** principles with three main layers:
+Clean Architecture with three layers:
 
-### Domain Layer
-- Entities: Core business objects (Cocktail, Ingredient)
-- Repository Interfaces: Abstract contracts for data operations
-- Use Cases: Business logic implementations
+- **Domain** — entities, repository interfaces, use cases
+- **Data** — models, API/cache data sources, repository implementations
+- **Presentation** — BLoC state management, pages, widgets
 
-### Data Layer
-- Models: Data transfer objects extending entities
-- Repository Implementations: Concrete implementations of repository interfaces
-- Data Sources: Remote (API) and Local (Cache) data sources
+## Tech Stack
 
-### Presentation Layer
-- BLoC: State management using flutter_bloc
-- Pages: Screen widgets
-- Widgets: Reusable UI components
-
-## Project Structure
-
-```
-lib/
-├── core/                          # Shared utilities and constants
-│   ├── error/                     # Error handling
-│   ├── network/                   # Network utilities
-│   ├── usecases/                  # Base use case classes
-│   └── constants/                 # App constants
-├── features/                      # Feature modules
-│   ├── cocktails/                 # Cocktails feature
-│   │   ├── data/
-│   │   ├── domain/
-│   │   └── presentation/
-│   └── favorites/                 # Favorites feature
-│       ├── data/
-│       ├── domain/
-│       └── presentation/
-├── injection_container.dart       # Dependency injection setup
-└── main.dart                      # App entry point
-```
-
-## Dependencies
-
-- **flutter_bloc**: State management
-- **dio**: HTTP client for API calls
-- **hive**: Local storage for caching and favorites
-- **get_it**: Dependency injection
-- **equatable**: Value equality
-- **cached_network_image**: Image caching
-- **dartz**: Functional programming (Either type)
-- **connectivity_plus**: Network connectivity checking
-- **dart_check**: Property-based testing
+- **flutter_bloc** — state management
+- **dio** — HTTP client
+- **hive** — local storage
+- **get_it** — dependency injection
+- **dartz** — functional programming (Either)
+- **cached_network_image** — image caching
+- **connectivity_plus** — network status
 
 ## Getting Started
 
-### Prerequisites
+```bash
+flutter pub get
+flutter run
+```
 
-- Flutter SDK (>=3.0.0)
-- Dart SDK (>=3.0.0)
-
-### Installation
-
-1. Clone the repository
-2. Install dependencies:
-   ```bash
-   flutter pub get
-   ```
-
-3. Run the app:
-   ```bash
-   flutter run
-   ```
+Requires Flutter SDK >=3.0.0.
 
 ## API
 
-This app uses [TheCocktailDB API](https://www.thecocktaildb.com/api.php) - a free cocktail database API.
+Free API with test key `1`: `https://www.thecocktaildb.com/api/json/v1/1`
 
 ## License
 
-This is an educational project for learning purposes.
+Educational project.

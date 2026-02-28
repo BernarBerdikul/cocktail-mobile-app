@@ -4,10 +4,10 @@ import 'package:cocktail_viewer_app/core/error/failures.dart';
 /// Shared across all BLoCs to avoid duplication.
 String mapFailureToMessage(Failure failure) {
   return switch (failure) {
-    ServerFailure _ => 'Не удалось загрузить данные. Попробуйте позже',
-    CacheFailure _ => 'Нет сохраненных данных',
-    NetworkFailure _ => 'Проверьте подключение к интернету',
+    ServerFailure _ => 'Failed to load data. Please try again later',
+    CacheFailure _ => 'No saved data available',
+    NetworkFailure _ => 'Check your internet connection',
     final ValidationFailure f => f.message,
-    _ => 'Произошла ошибка',
+    _ => 'An error occurred',
   };
 }

@@ -70,7 +70,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Фильтры',
+                'Filters',
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -85,7 +85,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
 
           // Категория
           Text(
-            'Категория',
+            'Category',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
@@ -111,7 +111,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
 
           // Тип алкоголя
           Text(
-            'Тип алкоголя',
+            'Alcohol Type',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
@@ -146,7 +146,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                       _selectedAlcoholic = null;
                     });
                   },
-                  child: const Text('Сбросить'),
+                  child: const Text('Reset'),
                 ),
               ),
               const SizedBox(width: 12),
@@ -158,7 +158,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                       'alcoholic': _selectedAlcoholic,
                     });
                   },
-                  child: const Text('Применить'),
+                  child: const Text('Apply'),
                 ),
               ),
             ],

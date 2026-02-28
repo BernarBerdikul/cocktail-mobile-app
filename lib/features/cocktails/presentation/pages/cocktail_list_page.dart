@@ -82,7 +82,7 @@ class _CocktailListPageState extends State<CocktailListPage> {
       create: (_) => sl<CocktailListBloc>()..add(const LoadCocktails()),
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Коктейли'),
+          title: const Text('Cocktails'),
           actions: [
             // Индикатор активных фильтров
             Stack(
@@ -90,7 +90,7 @@ class _CocktailListPageState extends State<CocktailListPage> {
                 IconButton(
                   icon: const Icon(Icons.filter_list),
                   onPressed: () => _showFilterBottomSheet(context),
-                  tooltip: 'Фильтры',
+                  tooltip: 'Filters',
                 ),
                 if (_hasActiveFilters)
                   Positioned(
@@ -114,7 +114,7 @@ class _CocktailListPageState extends State<CocktailListPage> {
             // Loading state - показываем индикатор загрузки
             if (state is CocktailListLoading) {
               return const LoadingIndicator(
-                message: 'Загрузка коктейлей...',
+                message: 'Loading cocktails...',
               );
             }
 
@@ -138,12 +138,12 @@ class _CocktailListPageState extends State<CocktailListPage> {
               if (state.cocktails.isEmpty) {
                 return EmptyState(
                   message: _hasActiveFilters
-                      ? 'Коктейли не найдены'
-                      : 'Список коктейлей пуст',
+                      ? 'No cocktails found'
+                      : 'Cocktail list is empty',
                   icon: Icons.local_bar_outlined,
                   subtitle: _hasActiveFilters
-                      ? 'Попробуйте изменить фильтры'
-                      : 'Попробуйте обновить список',
+                      ? 'Try changing the filters'
+                      : 'Try refreshing the list',
                 );
               }
 
@@ -181,7 +181,7 @@ class _CocktailListPageState extends State<CocktailListPage> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              'Офлайн режим',
+                              'Offline mode',
                               style: Theme.of(context)
                                   .textTheme
                                   .bodyMedium
@@ -235,7 +235,7 @@ class _CocktailListPageState extends State<CocktailListPage> {
                                     .read<CocktailListBloc>()
                                     .add(const ClearFilters());
                               },
-                              child: const Text('Сбросить'),
+                              child: const Text('Reset'),
                             ),
                           ],
                         ),
@@ -282,7 +282,7 @@ class _CocktailListPageState extends State<CocktailListPage> {
 
             // Initial state - показываем подсказку
             return const Center(
-              child: Text('Загрузите коктейли'),
+              child: Text('Load cocktails'),
             );
           },
         ),
@@ -293,10 +293,10 @@ class _CocktailListPageState extends State<CocktailListPage> {
   String _buildFilterText() {
     final filters = <String>[];
     if (_selectedCategory != null) {
-      filters.add('Категория: $_selectedCategory');
+      filters.add('Category: $_selectedCategory');
     }
     if (_selectedAlcoholic != null) {
-      filters.add('Тип: $_selectedAlcoholic');
+      filters.add('Type: $_selectedAlcoholic');
     }
     return filters.join(' • ');
   }
