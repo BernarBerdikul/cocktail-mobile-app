@@ -1,6 +1,6 @@
 {
-    "name": "cocktail_viewer_app_temp",
-    "short_name": "cocktail_viewer_app_temp",
+    "name": "MixIt",
+    "short_name": "MixIt",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

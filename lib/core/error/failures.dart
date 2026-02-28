@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 /// Abstract base class for all failures in the application
 abstract class Failure extends Equatable {
   const Failure();
-  
+
   @override
   List<Object> get props => [];
 }

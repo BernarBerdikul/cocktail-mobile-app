@@ -1,14 +1,6 @@
-# Cocktail Viewer App
+# MixIt
 
 A Flutter mobile application for viewing cocktails using TheCocktailDB API. This is an educational project demonstrating Clean Architecture, BLoC pattern, and modern Flutter development best practices.
-
-## 📚 Документация
-
-Полная документация проекта находится в папке [`docs/`](docs/README.md):
-- [Настройка проекта](docs/PROJECT_SETUP.md)
-- [Flutter команды](docs/FLUTTER_INFO.md)
-- [Отчет о задаче 1](docs/TASK_1_COMPLETION.md)
-- [Структура документации](docs/DOCUMENTATION_STRUCTURE.md)
 
 ## Features
 
@@ -91,16 +83,6 @@ lib/
    ```bash
    flutter run
    ```
-
-### Running Tests
-
-```bash
-# Run all tests
-flutter test
-
-# Run tests with coverage
-flutter test --coverage
-```
 
 ## API
 

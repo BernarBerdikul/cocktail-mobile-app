@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 import '../error/failures.dart';
 
 /// Abstract base class for all use cases in the application
-/// 
+///
 /// [Type] - The return type of the use case
 /// [Params] - The parameters required by the use case
 abstract class UseCase<Type, Params> {
