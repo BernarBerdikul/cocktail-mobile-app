@@ -4,9 +4,9 @@ A Flutter cocktail recipe app powered by [TheCocktailDB API](https://www.thecock
 
 ## Screenshots
 
-| Home | Details | Favorites |
-|------|---------|-----------|
-| ![Home](screenshots/home.png) | ![Details](screenshots/details.png) | ![Favorites](screenshots/favorites.png) |
+| Home | Details| Search | Favorites |
+|------|--------|---------|-----------|
+| ![Home](screenshots/home.png) | ![Details](screenshots/details.png) | ![Search](screenshots/search.png) | ![Favorites](screenshots/favorites.png) |
 
 ## Features
 
