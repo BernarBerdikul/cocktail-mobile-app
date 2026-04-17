@@ -17,8 +17,36 @@ class CocktailRemoteDataSourceImpl implements CocktailRemoteDataSource {
   final Dio client;
 
   @override
-  Future<List<CocktailModel>> getCocktails() =>
-      _fetchList(ApiConstants.searchEndpoint, {ApiConstants.searchParam: 'a'});
+  Future<List<CocktailModel>> getCocktails() async {
+    // TheCocktailDB API не поддерживает пагинацию напрямую
+    // Загружаем коктейли по нескольким буквам алфавита для большего разнообразия
+    final letters = ['a', 'b', 'c', 'd', 'e', 'm', 's', 't'];
+    final allCocktails = <CocktailModel>[];
+    final seenIds = <String>{};
+
+    for (final letter in letters) {
+      try {
+        final cocktails = await _fetchList(
+          ApiConstants.searchEndpoint,
+          {ApiConstants.searchParam: letter},
+        );
+        
+        // Добавляем только уникальные коктейли
+        for (final cocktail in cocktails) {
+          if (!seenIds.contains(cocktail.id)) {
+            seenIds.add(cocktail.id);
+            allCocktails.add(cocktail);
+          }
+        }
+      } catch (_) {
+        // Игнорируем ошибки для отдельных букв, продолжаем загрузку
+        continue;
+      }
+    }
+
+    if (allCocktails.isEmpty) throw ServerException();
+    return allCocktails;
+  }
 
   @override
   Future<List<CocktailModel>> searchCocktails(String query) => _fetchList(

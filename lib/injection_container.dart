@@ -26,6 +26,7 @@ import 'features/favorites/domain/usecases/remove_from_favorites.dart';
 import 'features/favorites/domain/usecases/get_favorites.dart';
 import 'features/favorites/domain/usecases/is_favorite.dart';
 import 'features/favorites/presentation/bloc/favorites_bloc.dart';
+import 'features/theme/presentation/cubit/theme_cubit.dart';
 
 final sl = GetIt.instance;
 
@@ -73,6 +74,11 @@ Future<void> init() async {
       getFavorites: sl(),
       isFavorite: sl(),
     ),
+  );
+
+  // Theme Cubit - registered as LazySingleton
+  sl.registerLazySingleton(
+    () => ThemeCubit(settingsBox: sl(instanceName: 'settings')),
   );
 
   // Use Cases - registered as LazySingleton
@@ -147,4 +153,7 @@ Future<void> init() async {
 
   final favoritesBox = await Hive.openBox('favorites');
   sl.registerLazySingleton(() => favoritesBox, instanceName: 'favorites');
+
+  final settingsBox = await Hive.openBox('settings');
+  sl.registerLazySingleton(() => settingsBox, instanceName: 'settings');
 }

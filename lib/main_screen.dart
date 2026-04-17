@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'features/cocktails/presentation/pages/cocktail_list_page.dart';
 import 'features/cocktails/presentation/pages/search_page.dart';
 import 'features/favorites/presentation/pages/favorites_page.dart';
+import 'features/theme/presentation/cubit/theme_cubit.dart';
 
 /// Главный экран приложения с нижней навигацией
 ///
@@ -40,6 +42,20 @@ class _MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('MixIt'),
+        actions: [
+          IconButton(
+            icon: Icon(
+              context.watch<ThemeCubit>().state.isDarkMode
+                  ? Icons.light_mode
+                  : Icons.dark_mode,
+            ),
+            onPressed: () => context.read<ThemeCubit>().toggleTheme(),
+            tooltip: 'Переключить тему',
+          ),
+        ],
+      ),
       // IndexedStack сохраняет состояние всех страниц
       // и отображает только активную страницу
       body: IndexedStack(
